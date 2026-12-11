@@ -2,8 +2,8 @@ name: Holz-Aussenhandel aktualisieren
 
 on:
   schedule:
-    - cron: "0 6 15 * *"
-  workflow_dispatch:
+    - cron: "0 6 15,25 * *"   # am 15. und 25. jedes Monats
+  workflow_dispatch:           # zusätzlich manuell startbar
 
 permissions:
   contents: write
@@ -25,10 +25,16 @@ jobs:
           done
           wc -l data/*.csv
 
+      - name: Seite bauen
+        run: |
+          pip install pandas
+          mkdir -p docs
+          python build.py docs/index.html
+
       - name: Ergebnis speichern
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add data/
+          git add data/ docs/
           git diff --staged --quiet || git commit -m "Update $(date +%F)"
           git push
