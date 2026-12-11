@@ -49,24 +49,4 @@ let pos='4403.2300',rg='3',ch={};
 function sw(el,items,cur,fn){el.innerHTML='';items.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',k===cur);b.onclick=()=>{fn(k);render()};el.appendChild(b)})}
 const YR={id:'yr',afterDraw(c){const{ctx,chartArea:a,scales:{x}}=c,L=c.data.labels,n=L.length,w=(x.right-x.left)/n;
 ctx.save();ctx.strokeStyle=cv('--ln');ctx.lineWidth=1;ctx.fillStyle=cv('--mu');ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='13px '+Chart.defaults.font.family;
-let s=0;for(let i=1;i<=n;i++)if(i===n||L[i].startsWith('Jan')){if(i<n){const px=Math.round(x.left+i*w)+.5;ctx.beginPath();ctx.moveTo(px,a.top);ctx.lineTo(px,a.bottom+26);ctx.stroke()}
-if(!(s===0&&rg==='3'))ctx.fillText(L[s].slice(-4),x.left+(s+i)/2*w,a.bottom+14);s=i}ctx.restore()}};
-function chart(id,type,data,col,P){const n=P.labels.length,st=rg==='3'?n-36:Math.max(0,P.labels.indexOf('Jan 2019')),tx=cv('--mu');ch[id]&&ch[id].destroy();
-const ds=type==='bar'?{type,data:data.slice(st),backgroundColor:col}:{type,data:data.slice(st),borderColor:col,backgroundColor:col,pointRadius:0,borderWidth:2,tension:.25,spanGaps:true};
-ch[id]=new Chart($(id),{data:{labels:P.labels.slice(st),datasets:[ds]},plugins:[YR],options:{layout:{padding:{bottom:28}},responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>(type==='bar'?fm(c.parsed.y)+' '+P.vu:f1(c.parsed.y)+' '+P.pu)}}},scales:{x:{offset:true,grid:{display:false},ticks:{display:false}},y:{beginAtZero:type==='bar',grid:{color:cv('--ln')},ticks:{color:tx,callback:type==='bar'?fm:f1}}}}})}
-function render(){const P=D.pos[pos],n=P.labels.length-1,L=P.labels[n],V=L.replace(/\d{4}/,D.y-1);
-sw($('sp'),[['4403.2300','Rundholz'],['4407.1200','Schnittholz']],pos,k=>pos=k);
-sw($('sr'),[['3','Letzte 3 Jahre'],['all','Seit 2019']],rg,k=>rg=k);
-['E','I'].forEach(d=>{const c=cv(d==='E'?'--e':'--i');$('a'+d).textContent='Menge ['+P.vu+']';$('b'+d).textContent='Preis ['+P.pu+']';chart('m'+d,'bar',P[d].v,c,P);chart('p'+d,'line',P[d].p,cv('--pr'),P)});
-$('th').textContent=L+' im Vergleich zum Vorjahresmonat';
-$('tb').innerHTML='<tr><th></th><th>Menge '+L+' ['+P.vu+']</th><th>'+V+'</th><th>Δ</th><th>Preis '+L+' ['+P.pu+']</th><th>'+V+'</th><th>Δ</th></tr>'+[['E','Export'],['I','Import']].map(([d,t])=>{const s=P[d],a=pc(s.v[n],s.v[n-12]),b=pc(s.p[n],s.p[n-12]);
-return '<tr><td>'+t+'</td><td>'+fm(s.v[n])+'</td><td>'+fm(s.v[n-12])+'</td><td class="'+cl(a)+'">'+ps(a)+'</td><td>'+f1(s.p[n])+'</td><td>'+f1(s.p[n-12])+'</td><td class="'+cl(b)+'">'+ps(b)+'</td></tr>'}).join('');
-$('ch').textContent='Länderanteile '+L;
-[['E','Export nach','lE'],['I','Import aus','lI']].forEach(([d,t,id])=>{const r=P.cty[d],tot=r.reduce((a,b)=>a+b[1],0)||1,mx=Math.max(...r.map(x=>x[1]),1);
-$(id).innerHTML='<p class="sub">'+t+'</p>'+r.map(([nm,v])=>'<div class="cr"><span>'+nm+'</span><i style="width:'+(v/mx*100)+'%;background:var(--'+(d==='E'?'e':'i')+')"></i><span>'+Math.round(v/tot*100)+' % · '+fm(v)+' '+P.vu+'</span></div>').join('')});
-$('fn').textContent='Quelle: Bundesamt für Zoll und Grenzsicherheit (BAZG), Aussenhandelsstatistik. Umrechnung der Zollstatistik: 900 kg pro Fm Rundholz, 520 kg pro m³ Schnittholz. Preis = Zollwert geteilt durch umgerechnetes Volumen. Daten des laufenden Jahres sind provisorisch.'}
-Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;
-const post=()=>{if(parent!==window)parent.postMessage({holz:Math.ceil(document.body.getBoundingClientRect().height)},'*')};
-render();new ResizeObserver(post).observe(document.body);post();
-</script>
-</body></html>
+let
