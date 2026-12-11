@@ -9,7 +9,7 @@ rd = lambda p: pd.read_csv(p, sep=';', dtype={'Tarifnummer8': str})
 DF = {'E': rd('data/holz_EXP.csv'), 'I': rd('data/holz_IMP.csv')}
 HI = json.load(open('data/hist_4407.json')) if os.path.exists('data/hist_4407.json') else {'E': {}, 'I': {}}
 y, m = [int(v) for v in DF['E'][['Jahr', 'Monat']].sort_values(['Jahr', 'Monat']).iloc[-1]]
-idx = [(a, b) for a in range(2018, y + 1) for b in range(1, 13) if (2018, 9) <= (a, b) <= (y, m)]
+idx = [(a, b) for a in range(2019, y + 1) for b in range(1, 13) if (2019, 1) <= (a, b) <= (y, m)]
 out = {'asof': f'{MF[m-1]} {y}', 'y': y, 'm': m, 'pos': {}}
 for tn, (name, f, vu) in P.items():
     o = {'name': name, 'vu': vu, 'pu': 'Fr./' + vu, 'labels': [f'{M[b-1]} {a}' for a, b in idx], 'cty': {}}
