@@ -51,7 +51,7 @@ const YR={id:'yr',afterDraw(c){const{ctx,chartArea:a,scales:{x}}=c,L=c.data.labe
 ctx.save();ctx.strokeStyle=cv('--ln');ctx.lineWidth=1;ctx.fillStyle=cv('--mu');ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='13px '+Chart.defaults.font.family;
 let s=0;for(let i=1;i<=n;i++)if(i===n||L[i].startsWith('Jan')){if(i<n){const px=Math.round(x.left+i*w)+.5;ctx.beginPath();ctx.moveTo(px,a.top);ctx.lineTo(px,a.bottom+26);ctx.stroke()}
 if(!(s===0&&rg==='3'))ctx.fillText(L[s].slice(-4),x.left+(s+i)/2*w,a.bottom+14);s=i}ctx.restore()}};
-function chart(id,type,data,col,P){const n=P.labels.length,st=rg==='3'?n-36:0,tx=cv('--mu');ch[id]&&ch[id].destroy();
+function chart(id,type,data,col,P){const n=P.labels.length,st=rg==='3'?n-36:Math.max(0,P.labels.indexOf('Jan 2019')),tx=cv('--mu');ch[id]&&ch[id].destroy();
 const ds=type==='bar'?{type,data:data.slice(st),backgroundColor:col}:{type,data:data.slice(st),borderColor:col,backgroundColor:col,pointRadius:0,borderWidth:2,tension:.25,spanGaps:true};
 ch[id]=new Chart($(id),{data:{labels:P.labels.slice(st),datasets:[ds]},plugins:[YR],options:{layout:{padding:{bottom:28}},responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>(type==='bar'?fm(c.parsed.y)+' '+P.vu:f1(c.parsed.y)+' '+P.pu)}}},scales:{x:{offset:true,grid:{display:false},ticks:{display:false}},y:{beginAtZero:type==='bar',grid:{color:cv('--ln')},ticks:{color:tx,callback:type==='bar'?fm:f1}}}}})}
 function render(){const P=D.pos[pos],n=P.labels.length-1,L=P.labels[n],V=L.replace(/\d{4}/,D.y-1);
