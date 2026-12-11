@@ -1,1 +1,34 @@
+name: Holz-Aussenhandel aktualisieren
 
+on:
+  schedule:
+    - cron: "0 6 15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Daten laden und filtern
+        run: |
+          mkdir -p data
+          for r in EXP IMP; do
+            curl -sfL "https://ocean.nivel.bazg.admin.ch/open-data-reports/TN8_${r}_de/TN8_${r}_de.zip" \
+              | funzip \
+              | awk 'NR==1 || /4403\.?2300|4407\.?1200/' \
+              > "data/holz_${r}.csv"
+          done
+          wc -l data/*.csv
+
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "Update $(date +%F)"
+          git push
